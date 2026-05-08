@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>李星月小主人的愿望清单</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="sky" aria-hidden="true">
+      <div class="moon"><span></span></div>
+      <div class="star star-1"></div>
+      <div class="star star-2"></div>
+      <div class="star star-3"></div>
+      <div class="star star-4"></div>
+      <div class="star star-5"></div>
+      <div class="star star-6"></div>
+      <div class="shooting shooting-1"></div>
+      <div class="shooting shooting-2"></div>
+    </section>
+
+    <section class="wish-panel" aria-label="愿望清单应用">
+      <header class="hero">
+        <p class="eyebrow">Moonlit Wish Journal</p>
+        <h1>李星月小主人的愿望清单</h1>
+        <p class="subtitle">把今晚想到的小愿望，轻轻放进星光里。</p>
+      </header>
+
+      <form class="wish-form" id="wishForm">
+        <label class="sr-only" for="wishInput">输入愿望</label>
+        <input id="wishInput" type="text" maxlength="40" placeholder="写下一个新的愿望..." autocomplete="off" />
+        <button type="submit" aria-label="添加愿望">+</button>
+      </form>
+
+      <div class="toolbar" aria-label="愿望筛选">
+        <button class="filter active" type="button" data-filter="all">全部</button>
+        <button class="filter" type="button" data-filter="active">未实现</button>
+        <button class="filter" type="button" data-filter="done">已实现</button>
+      </div>
+
+      <ul class="wish-list" id="wishList" aria-live="polite"></ul>
+
+      <footer class="summary">
+        <span id="wishCount">0 个愿望</span>
+        <button id="clearDone" type="button">清除已实现</button>
+      </footer>
+    </section>
+  </main>
+
+  <template id="wishTemplate">
+    <li class="wish-item">
+      <button class="toggle" type="button" aria-label="切换愿望状态"></button>
+      <span class="wish-text"></span>
+      <button class="delete" type="button" aria-label="删除愿望">×</button>
+    </li>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
